@@ -181,9 +181,9 @@ class ListItems implements MiddlewareInterface
         } finally {
             // Stop the output buffer
             ob_end_clean();
-            if (!$stream) {
-                return $handler->handle($request);
-            }
+        }
+        if (!$stream) {
+            return $handler->handle($request);
         }
         return $this->responseFactory->createResponse($returnCode)->withBody($stream);
     }
